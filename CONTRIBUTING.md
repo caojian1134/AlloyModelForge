@@ -1,6 +1,6 @@
 # Contributing
 
-The [PyPI installation guide](README.md#从-pypi-安装) documents the current release.
+The [PyPI installation guide](README.md#install-from-pypi) documents the current release.
 For development and scientific validation, use the environment described in
 [`ENVIRONMENT.md`](ENVIRONMENT.md). Before submitting a change, run:
 
@@ -21,7 +21,7 @@ fall back to an AlloyModelForge implementation.
 
 1. Review the changes, license notices, release notes, and citation metadata.
    Check that the package, Python API, Web API, and `CITATION.cff` versions agree.
-   Update the version and tagged example links in the installation guide.
+   Update the version and tagged example links in both README translations.
 2. Verify the wheel on Windows and Ubuntu and run the scientific tests in the
    Conda environment. Exercise OVITO rendering on a graphical workstation when
    the release changes rendering.

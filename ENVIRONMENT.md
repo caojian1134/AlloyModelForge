@@ -9,7 +9,7 @@ python -m pip install --upgrade --index-url https://pypi.org/simple "alloy-model
 ```
 
 Use `alloy-model-forge` as the package name to install the CLI and Python API.
-See the [installation and usage guide](README.md#从-pypi-安装) for commands and examples.
+See the [installation and usage guide](README.md#install-from-pypi) for commands and examples.
 
 ## Reproduce version 1.0.1 from source
 
