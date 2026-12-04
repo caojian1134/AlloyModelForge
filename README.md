@@ -3,37 +3,48 @@
 **面向 MD、DFT 与高通量工作流的合金原子计算模型构建与验证平台**  
 **High-throughput construction and validation of atomistic alloy models for downstream MD and DFT**
 
-[![Tests](https://img.shields.io/badge/tests-81%20passed-brightgreen)](#测试与科学验证)
-[![Version](https://img.shields.io/badge/version-1.0.1-blueviolet)](https://github.com/caojian1134/AlloyModelForge/blob/v1.0.1/CHANGELOG.md)
-[![Python](https://img.shields.io/badge/Python-3.13-blue)](environment.yml)
+[![PyPI](https://img.shields.io/pypi/v/alloy-model-forge)](https://pypi.org/project/alloy-model-forge/)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue)](https://pypi.org/project/alloy-model-forge/)
+[![Scientific validation](https://github.com/caojian1134/AlloyModelForge/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/caojian1134/AlloyModelForge/actions/workflows/tests.yml?query=branch%3Amain)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Interface](https://img.shields.io/badge/interface-Web%20%7C%20CLI-orange)](#两种使用方式)
 
 AlloyModelForge 是一个本地优先（local-first）的开源科学软件，用于构建可供后续分子动力学（MD）、密度泛函理论（DFT）或其他原子模拟使用的初始合金结构。软件将单晶、多晶、多相、析出相、核–壳颗粒、缺陷、化学无序和短程有序（SRO/SQS）放在统一、可验证、可复现的模型规范中。
 
-软件同时提供：
+## 从 PyPI 安装
 
-- 面向新手的中文/英文五步 Web 向导；
-- 面向批处理、复现和高性能计算流程的 CLI；
-- YAML 工程文件和 Python API；
-- 几何、组成、SRO、CNA/PTM、RDF、文件往返及性能验证；
-- 适合论文图像的 OVITO 分析和渲染接口。
+当前正式版为 **1.0.1**，要求 **Python 3.11 或以上**。以下命令均从正式 PyPI 安装或升级到当前 Python 环境可用的最新稳定版。发布文件和版本信息可在 [PyPI 项目页](https://pypi.org/project/alloy-model-forge/) 查看。
+
+### 安装 Web、命令行和 Python API
+
+```bash
+python -m pip install --upgrade --index-url https://pypi.org/simple "alloy-model-forge[web]"
+alloy-model-forge-web
+```
+
+在浏览器访问 [http://127.0.0.1:8765](http://127.0.0.1:8765)，从八个内置结构模板中选择一个开始建模。
+
+### 安装命令行和 Python API
+
+```bash
+python -m pip install --upgrade --index-url https://pypi.org/simple alloy-model-forge
+alloy-model-forge --help
+```
+
+用 `python -m pip show alloy-model-forge` 查看已安装版本。论文复现及 icet、OVITO 完整环境见 [科学环境与复现指纹](ENVIRONMENT.md)。
 
 > [!IMPORTANT]
 > AlloyModelForge 研究和验证的是**初始原子模型的构建**。势函数选择、能量最小化、退火、相稳定性、动力学演化和电子结构计算不属于本软件的研究范围。多晶界面和异相界面通常仍需在后续 MD/DFT 工作流中弛豫。
 
 ## 目录
 
+- [从 PyPI 安装](#从-pypi-安装)
 - [主要能力](#主要能力)
 - [方法定位](#方法定位)
-- [快速开始](#快速开始)
-- [两种使用方式](#两种使用方式)
+- [使用方式](#使用方式)
 - [示例模型](#示例模型)
 - [YAML 配置说明](#yaml-配置说明)
 - [输出文件](#输出文件)
 - [测试与科学验证](#测试与科学验证)
-- [在另一台电脑上复现](#在另一台电脑上复现)
-- [上传 GitHub](#上传-github)
 - [常见问题](#常见问题)
 - [项目结构](#项目结构)
 - [引用、贡献与许可证](#引用贡献与许可证)
@@ -77,7 +88,7 @@ AlloyModelForge 是一个本地优先（local-first）的开源科学软件，�
 
 ## 方法定位
 
-AlloyModelForge 不是 ASE、OVITO、icet 或 sqsgenerator 的替代品，而是面向复杂初始合金模型的统一构建和验证层：
+AlloyModelForge 使用统一的 YAML 规范构建复杂初始合金模型，并在构建时报告组成、几何、区域约束和结构验证结果。各组件承担以下功能。
 
 | 组件 | 在 AlloyModelForge 中的作用 |
 |---|---|
@@ -87,105 +98,9 @@ AlloyModelForge 不是 ASE、OVITO、icet 或 sqsgenerator 的替代品，而是
 | sqsgenerator | 多组元规则晶格 SQS 可选后端 |
 | Native SQS | 面向真实几何邻居、区域约束、多晶界面和核壳区域的内置优化方法 |
 
-软件的主要定位是：通过统一 YAML 规范构建复杂几何，在构建阶段提供明确的科学验收指标，并让 Web、CLI、Python API 和论文验证脚本使用同一模型定义。
-
-## 快速开始
-
-### 使用 pip 安装
-
-在 Python 3.11 或更高版本的环境中安装核心建模功能：
-
-```bash
-python -m pip install alloy-model-forge
-alloy-model-forge --help
-```
-
-需要 Web 界面时，安装 Web 扩展并启动本地服务：
-
-```bash
-python -m pip install "alloy-model-forge[web]"
-alloy-model-forge-web
-```
-
-Web 自带八个结构模板。命令行示例 YAML 可从 [GitHub 示例目录](https://github.com/caojian1134/AlloyModelForge/tree/v1.0.1/examples) 下载。需要 icet、OVITO 或论文复现环境时，按下面的 Conda 步骤安装。
-
-### 1. Conda 环境的前置条件
-
-推荐配置：
-
-- Windows 10/11 或现代 Linux x86-64；
-- Miniconda、Anaconda 或 Miniforge；
-- Git；
-- 至少 8 GB 内存（大型模型建议 16 GB 或更多）；
-- 支持 WebGL 的现代浏览器；
-- 磁盘预留至少 2 GB 用于完整环境和测试输出。
-
-项目的权威运行环境是 Conda 环境 `alloymodelforge-dev`。不要安装到 Conda `base`，也不需要创建 `.venv`。
-
-### 2. 克隆项目
-
-```powershell
-git clone https://github.com/caojian1134/AlloyModelForge.git
-cd AlloyModelForge
-```
-
-### 3. 创建完整科学环境
-
-Windows PowerShell：
-
-```powershell
-conda env create -f environment.yml
-conda activate alloymodelforge-dev
-python -m pip check
-pytest -q
-```
-
-如果环境已经存在：
-
-```powershell
-conda env update -n alloymodelforge-dev -f environment.yml --prune
-conda activate alloymodelforge-dev
-python -m pip check
-pytest -q
-```
-
-也可以在 Windows 中使用自动脚本。它会创建/更新环境，并执行依赖、测试和复现检查：
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\bootstrap-dev.ps1
-```
-
-Linux 终端使用：
-
-```bash
-conda env create -f environment.yml
-conda activate alloymodelforge-dev
-python -m pip check
-pytest -q
-```
-
-> [!NOTE]
-> `environment.yml` 固定了经过测试的 Python、icet 和 OVITO 版本。只运行基础构建时可使用 `pip install -e ".[web,test]"`，但论文复现和跨电脑比较应使用 Conda 完整环境。
-> 无图形/Vulkan 后端的服务器或 CI 环境可使用 `pytest -q -m "not ovito_render"`；真实 OVITO Tachyon 渲染仍应在具备图形后端的完整环境中单独验收。
-
-## 两种使用方式
+## 使用方式
 
 ### Web：适合新手与交互建模
-
-Windows：
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\run-web.ps1
-```
-
-或者在已激活环境中运行：
-
-```powershell
-conda activate alloymodelforge-dev
-alloy-model-forge-web --host 127.0.0.1 --port 8765 --no-browser
-```
-
-浏览器打开 `http://127.0.0.1:8765`。
 
 Web 默认显示中文，右上角 `EN / 中文` 按钮可即时切换语言。推荐的新手流程为：
 
@@ -193,14 +108,13 @@ Web 默认显示中文，右上角 `EN / 中文` 按钮可即时切换语言。�
 2. 选择单晶、多晶或双相模型；
 3. 设置长方体尺寸、周期方向、晶粒数量和随机种子；
 4. 编辑晶体结构、晶格参数、元素组成和析出/核壳区域；
-5. 选择 Random、Native SQS、icet 或 sqsgenerator；
-6. 设置几何清理、CNA/PTM、RDF 和输出格式；
+5. 选择 Random 或 Native SQS。安装相应依赖后也可选择 icet 或 sqsgenerator；
+6. 设置几何清理、RDF 和输出格式。安装 OVITO 后可启用 CNA/PTM；
 7. 构建模型并检查三维预览、验证指标和输出文件。
 
-“完整高级配置”区域允许直接生成、编辑并重新应用 YAML。Web 表单没有直接展示的区域 SQS、方向性 SRO、triplet 和缺陷字段会被保留，因此 Web 与 CLI 不会产生不兼容的配置版本。
+在“完整高级配置”中可生成、编辑并重新应用 YAML。通过这里配置的区域 SQS、方向性 SRO、triplet 和缺陷字段会保存在 YAML 中，同一个文件可用于命令行建模。
 
-Web 任务默认保存在 `%USERPROFILE%\.alloymodelforge\jobs`。旧版本的
-`%USERPROFILE%\.alloyforge\jobs` 不会被自动删除。可临时指定其他目录：
+Web 任务默认保存在用户主目录下的 `.alloymodelforge/jobs`。在 PowerShell 中可指定其他目录：
 
 ```powershell
 $env:ALLOYMODELFORGE_DATA_DIR="D:\alloy-model-forge-jobs"
@@ -211,47 +125,37 @@ alloy-model-forge-web --host 127.0.0.1 --port 8765 --no-browser
 
 ### CLI：适合复现、批处理和自动化
 
-```powershell
+将 [fcc_rectangular_cell.yaml](https://raw.githubusercontent.com/caojian1134/AlloyModelForge/v1.0.1/examples/fcc_rectangular_cell.yaml) 保存到当前目录，然后运行：
+
+```bash
 # 估算模型规模
-alloy-model-forge estimate examples\fcc_polycrystal.yaml
+alloy-model-forge estimate fcc_rectangular_cell.yaml
 
 # 构建模型
-alloy-model-forge build examples\fcc_polycrystal.yaml --output output\polycrystal
+alloy-model-forge build fcc_rectangular_cell.yaml --output output/rectangular
 
 # 独立验证已有模型
-alloy-model-forge validate output\polycrystal\model.extxyz output\polycrystal\specification.yaml
-
-# 重新分析已有模型
-alloy-model-forge analyze output\polycrystal\model.extxyz output\polycrystal\specification.yaml
-
-# 快速查看、OVITO 打开和渲染
-alloy-model-forge view output\polycrystal\model.extxyz
-alloy-model-forge open-ovito output\polycrystal\model.extxyz
-alloy-model-forge render-ovito output\polycrystal\model.extxyz --output figure.png
+alloy-model-forge validate output/rectangular/model.extxyz output/rectangular/specification.yaml
 
 # 查看工程元数据
-alloy-model-forge project-info output\polycrystal
-
-# 从 CLI 启动 Web
-alloy-model-forge web --host 127.0.0.1 --port 8765
+alloy-model-forge project-info output/rectangular
 ```
+
+当前参考结果包含 480 个原子，验证状态为 `PASS`，最近邻距离约为 2.546 Å。其他子命令和参数可用 `alloy-model-forge --help` 查询。
 
 ### Python API
 
 ```python
 from alloymodelforge import build_model, load_specification
 
-specification = load_specification("examples/fcc_rectangular_cell.yaml")
+specification = load_specification("fcc_rectangular_cell.yaml")
 result = build_model(specification)
 result.write_outputs("output/rectangular-cell")
 ```
 
-正式 Python 导入名是 `alloymodelforge`。为保证旧工程与早期脚本继续运行，
-`from alloyforge import ...`、`alloyforge` 和 `alloyforge-web` 仍作为兼容别名保留；
-新项目应优先使用 `alloymodelforge`、`alloy-model-forge` 和
-`alloy-model-forge-web`。
-
 ## 示例模型
+
+从 [1.0.1 示例目录](https://github.com/caojian1134/AlloyModelForge/tree/v1.0.1/examples) 获取与当前正式版对应的 YAML。
 
 | 文件 | 内容 | 适合用途 |
 |---|---|---|
@@ -264,14 +168,6 @@ result.write_outputs("output/rectangular-cell")
 | `fcc_cocrfeni_native_sqs.yaml` | CoCrFeNi FCC Native SQS | SRO 优化基准 |
 | `fcc_polycrystal_region_sqs.yaml` | 多晶区域约束 SQS | 晶内/晶界联合约束 |
 | `fcc_bcc_hcp_core_shell_directional_sqs.yaml` | 核壳、方向性和 triplet 联合案例 | 高级方法验证 |
-
-例如构建标准长方体：
-
-```powershell
-alloy-model-forge build examples\fcc_rectangular_cell.yaml --output output\rectangular
-```
-
-当前参考结果应包含 480 个原子，验证状态为 `PASS`，最近邻距离约为 2.546 Å。
 
 ## YAML 配置说明
 
@@ -325,7 +221,7 @@ output:
 | `POSCAR` | VASP 结构文件 |
 | `model.cif` | CIF 结构文件 |
 | `specification.yaml` | 标准化后的完整输入规范 |
-| `specification.json` | JSON 形式的完整输入规范 |
+| `specification.json` | Web 任务的 JSON 输入规范 |
 | `metadata.json` | 软件版本、结构指纹、SQS、OVITO 和验证元数据 |
 | `validation.json` | 独立结构有效性报告 |
 | `optimization-history.csv` | SQS 优化轨迹（启用时） |
@@ -341,13 +237,15 @@ output:
 
 ## 测试与科学验证
 
+以下脚本和自动化测试用于源码验证。请先按 [科学环境与复现指纹](ENVIRONMENT.md) 创建完整 Conda 环境。
+
 ### 快速回归测试
 
 ```powershell
 conda run -n alloymodelforge-dev pytest -q
 ```
 
-当前版本在完整 Conda 环境中为 **81 passed**。第三方库可能产生 deprecation warning；只要测试返回码为 0，就不等同于模型验证失败。
+从 `v1.0.1` 标签发布时，GitHub Actions 在 Ubuntu（Python 3.11）与 Windows（Python 3.13）上均通过了 wheel 安装与建模检查。[发布验证记录](https://github.com/caojian1134/AlloyModelForge/actions/runs/47265634154)
 
 ### 固定结构复现检查
 
@@ -371,7 +269,7 @@ powershell -ExecutionPolicy Bypass -File scripts\run-web.ps1
 conda run -n alloymodelforge-dev python scripts\validate_web_workflows.py
 ```
 
-该脚本不是只测试 HTTP 路由，而是通过 Web API 逐个提交八类真实结构，等待独立计算完成，并检查必需输出、原子预览、报告一致性和结构错误。报告写入 `validation-output/web-e2e/report.json`。当前参考运行结果为 8/8 工作流完成，共构建 16,648 个原子。
+该脚本通过 Web API 提交八类结构，等待每个任务完成，并检查必需输出、原子预览、报告一致性和结构错误。报告写入 `validation-output/web-e2e/report.json`。
 
 ### 科学与期刊基准
 
@@ -387,88 +285,6 @@ conda run -n alloymodelforge-dev python scripts\journal_validation.py
 ### GitHub Actions
 
 仓库包含 [`.github/workflows/tests.yml`](.github/workflows/tests.yml)。每次 push 和 pull request 会在 Windows 与 Ubuntu 创建 Conda 环境，执行无图形依赖的自动化测试、科学验证和期刊验证，并保存验证产物。真实 OVITO Tachyon 渲染测试需要兼容的 Vulkan/图形后端，因此不在 GitHub 托管运行器中执行，而保留在本地图形环境的完整验收链中。发布前应在 GitHub 仓库的 **Actions** 页面确认两个操作系统均通过。
-
-## 在另一台电脑上复现
-
-建议严格按照以下验收顺序测试，而不是复制本机已有环境：
-
-1. 在新电脑安装 Git 和 Miniconda/Miniforge；
-2. 从 GitHub 重新 `git clone`，不要复制 `.venv` 或 Conda 环境；
-3. 使用 `environment.yml` 创建全新 `alloymodelforge-dev`；
-4. 运行 `python -m pip check` 和 `pytest -q`；
-5. 运行 `scripts/reproducibility_check.py`；
-6. CLI 构建标准长方体并验证；
-7. 启动 Web，切换中英文并构建同一模板；
-8. 如果资源允许，再运行 Web 八模板和期刊基准。
-
-完整验收命令：
-
-```powershell
-git clone https://github.com/caojian1134/AlloyModelForge.git
-cd AlloyModelForge
-conda env create -f environment.yml
-conda activate alloymodelforge-dev
-python -m pip check
-pytest -q
-python scripts\reproducibility_check.py
-alloy-model-forge build examples\fcc_rectangular_cell.yaml --output acceptance-output\rectangular
-alloy-model-forge validate acceptance-output\rectangular\model.extxyz acceptance-output\rectangular\specification.yaml
-```
-
-新电脑验收时建议记录操作系统、CPU、依赖版本、测试数量、复现指纹、长方体原子数、八模板成功数量、耗时、峰值内存及所有 `WARNING`。如果不同平台的浮点计算导致结构字节指纹不同，应进一步比较原子数、整数组成、几何容差、SRO 和结构统计，不要只依据 PNG 判断一致性。
-
-## 上传 GitHub
-
-### 1. 上传前排除生成内容
-
-不要上传 `.venv/`、Conda 环境、Web 任务、`validation-output/`、测试输出、大型图片、缓存、日志、私人路径、令牌或未公开数据。这些目录已写入 `.gitignore`。首次提交前检查：
-
-```powershell
-git status --short
-git ls-files | Select-String -Pattern "\.venv|validation-output|test-output|conversation-recovery"
-```
-
-第二条命令正常情况下不应返回内容。
-
-### 2. 提交版本更新
-
-```powershell
-git add <需要发布的文件>
-git status
-git commit -m "Prepare AlloyModelForge release"
-git push origin main
-```
-
-提交前务必阅读 `git status`，确认没有环境、测试输出或隐私文件被加入。
-
-### 3. 核对远程仓库
-
-项目远程仓库为 <https://github.com/caojian1134/AlloyModelForge>。推送前核对远程地址与当前分支：
-
-```powershell
-git remote -v
-git branch --show-current
-git status --short
-```
-
-发布前核对本次提交涉及的许可证、作者信息和可公开数据。
-
-### 4. 发布检查
-
-- 核对 `pyproject.toml`、Python API、Web API 和 `CITATION.cff` 的版本一致；
-- 核对发布日期、项目 URL、作者信息和 DOI（如有）；
-- 确认 MIT `LICENSE` 符合发布意图；
-- 确认本地图形环境中的完整测试和真实 OVITO 渲染通过；
-- 确认 GitHub Actions 在 Windows 和 Ubuntu 均通过；
-- 创建与包版本一致的 Git 标签；
-- 在 GitHub Actions 中从该标签运行 **Python package**，选择 `testpypi`。从 TestPyPI 安装并验证后，再为同一标签运行工作流，选择 `pypi`；
-- 确认 PyPI 上可安装后创建 GitHub Release；
-- 如需可引用 DOI，可连接 Zenodo 后创建正式 Release。
-
-```powershell
-git tag -a v1.0.1 -m "AlloyModelForge 1.0.1"
-git push origin v1.0.1
-```
 
 ## 常见问题
 
@@ -524,7 +340,7 @@ conda run -n alloymodelforge-dev python -c "import ovito; print(ovito.version_st
 ```text
 alloy-model-forge/
 ├── src/alloyforge/          # 核心模型、构建器、SQS、验证和 CLI
-├── src/alloymodelforge/     # 正式 Python API 名称及兼容导出
+├── src/alloymodelforge/     # 公共 Python API
 ├── src/alloyforge_web/      # FastAPI 服务与中英文 Web 界面
 ├── examples/                # 可直接运行的 YAML 示例
 ├── tests/                   # 单元、集成和科学不变量测试
@@ -552,4 +368,5 @@ AlloyModelForge 使用 [MIT License](https://github.com/caojian1134/AlloyModelFo
 - [科学环境与复现指纹](ENVIRONMENT.md)
 - [SRO 与 Native SQS 方法研究](docs/SRO_ALGORITHM_RESEARCH.md)
 - [论文工作流与验收边界](docs/PUBLICATION_WORKFLOW.md)
-- [版本变更记录](CHANGELOG.md)
+- [版本发布记录](https://github.com/caojian1134/AlloyModelForge/releases/latest)
+- [历史变更记录](CHANGELOG.md)
