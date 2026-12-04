@@ -4,7 +4,7 @@
 **High-throughput construction and validation of atomistic alloy models for downstream MD and DFT**
 
 [![Tests](https://img.shields.io/badge/tests-81%20passed-brightgreen)](#测试与科学验证)
-[![Version](https://img.shields.io/badge/version-1.0-blueviolet)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.0.1-blueviolet)](https://github.com/caojian1134/AlloyModelForge/blob/v1.0.1/CHANGELOG.md)
 [![Python](https://img.shields.io/badge/Python-3.13-blue)](environment.yml)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Interface](https://img.shields.io/badge/interface-Web%20%7C%20CLI-orange)](#两种使用方式)
@@ -91,7 +91,25 @@ AlloyModelForge 不是 ASE、OVITO、icet 或 sqsgenerator 的替代品，而是
 
 ## 快速开始
 
-### 1. 前置条件
+### 使用 pip 安装
+
+在 Python 3.11 或更高版本的环境中安装核心建模功能：
+
+```bash
+python -m pip install alloy-model-forge
+alloy-model-forge --help
+```
+
+需要 Web 界面时，安装 Web 扩展并启动本地服务：
+
+```bash
+python -m pip install "alloy-model-forge[web]"
+alloy-model-forge-web
+```
+
+Web 自带八个结构模板。命令行示例 YAML 可从 [GitHub 示例目录](https://github.com/caojian1134/AlloyModelForge/tree/v1.0.1/examples) 下载。需要 icet、OVITO 或论文复现环境时，按下面的 Conda 步骤安装。
+
+### 1. Conda 环境的前置条件
 
 推荐配置：
 
@@ -417,7 +435,7 @@ git ls-files | Select-String -Pattern "\.venv|validation-output|test-output|conv
 ```powershell
 git add <需要发布的文件>
 git status
-git commit -m "Release AlloyModelForge 1.0"
+git commit -m "Prepare AlloyModelForge release"
 git push origin main
 ```
 
@@ -433,21 +451,23 @@ git branch --show-current
 git status --short
 ```
 
-仓库当前保持私有；只有在作者明确决定公开并完成许可证、作者信息、数据与安全检查后，才应修改可见性。
+发布前核对本次提交涉及的许可证、作者信息和可公开数据。
 
-### 4. 1.0 发布检查
+### 4. 发布检查
 
-- 核对 `pyproject.toml`、Python API、Web API 和 `CITATION.cff` 的版本均为 `1.0`；
+- 核对 `pyproject.toml`、Python API、Web API 和 `CITATION.cff` 的版本一致；
 - 核对发布日期、项目 URL、作者信息和 DOI（如有）；
 - 确认 MIT `LICENSE` 符合发布意图；
 - 确认本地图形环境中的完整测试和真实 OVITO 渲染通过；
 - 确认 GitHub Actions 在 Windows 和 Ubuntu 均通过；
-- 创建 `v1.0` 标签与 GitHub Release；
+- 创建与包版本一致的 Git 标签；
+- 在 GitHub Actions 中从该标签运行 **Python package**，选择 `testpypi`。从 TestPyPI 安装并验证后，再为同一标签运行工作流，选择 `pypi`；
+- 确认 PyPI 上可安装后创建 GitHub Release；
 - 如需可引用 DOI，可连接 Zenodo 后创建正式 Release。
 
 ```powershell
-git tag -a v1.0 -m "AlloyModelForge 1.0"
-git push origin v1.0
+git tag -a v1.0.1 -m "AlloyModelForge 1.0.1"
+git push origin v1.0.1
 ```
 
 ## 常见问题
@@ -525,7 +545,7 @@ alloy-model-forge/
 
 欢迎提交 issue 和 pull request。科学方法改动必须同时提供物理不变量、独立参考结果或可解释的数值基准；仅检查函数不报错或文件存在不足以证明模型科学有效。详细要求见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 
-AlloyModelForge 使用 [MIT License](LICENSE)。第三方依赖及其许可证由各自项目维护。
+AlloyModelForge 使用 [MIT License](https://github.com/caojian1134/AlloyModelForge/blob/main/LICENSE)。随 Web 界面分发的 [3Dmol.js 2.5.5](https://www.npmjs.com/package/3dmol/v/2.5.5) 许可证和打包声明位于 `src/alloyforge_web/static/`。
 
 ## 延伸文档
 

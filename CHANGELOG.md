@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 1.0.1 - 2026-12-03
+
+- Include the YAML presets in installed packages so all eight Web templates work after `pip install`.
+- Include notices for the bundled 3Dmol.js viewer and exclude literature comparison figures from the source distribution.
+- Verify the installed wheel on Windows and Linux before publishing to PyPI.
+
 ## 1.0 - 2026-08-28
 
 - Declared the first stable AlloyModelForge release and unified the package,

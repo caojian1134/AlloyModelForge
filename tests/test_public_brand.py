@@ -8,7 +8,6 @@ def test_canonical_and_compatibility_python_apis_match():
     import alloyforge
     import alloymodelforge
 
-    assert alloymodelforge.__version__ == "1.0"
     assert alloyforge.__version__ == alloymodelforge.__version__
     assert alloymodelforge.build_model is alloyforge.build_model
     assert alloymodelforge.ModelSpecification is alloyforge.ModelSpecification
