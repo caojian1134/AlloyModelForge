@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: "Contributors"
     given-names: "AlloyModelForge"
-version: "1.0"
-date-released: 2026-08-28
+version: "1.0.1"
+date-released: 2026-12-03
 repository-code: "https://github.com/caojian1134/AlloyModelForge"
 url: "https://github.com/caojian1134/AlloyModelForge"
 license: MIT

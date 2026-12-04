@@ -119,8 +119,11 @@ def get_preset(preset_id: str):
     preset = PRESETS.get(preset_id)
     if not preset:
         raise HTTPException(404, "Preset not found")
-    path = project_root / "examples" / preset[2]
     try:
+        path = files("alloyforge_web").joinpath("presets", preset[2])
+        if not path.is_file():
+            # Source checkouts and editable installs use the repository examples.
+            path = project_root / "examples" / preset[2]
         return ModelSpecification.model_validate(
             yaml.safe_load(path.read_text(encoding="utf-8"))
         ).model_dump(mode="json")

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "alloy-model-forge"
-version = "1.0"
+version = "1.0.1"
 description = "High-throughput construction and validation of atomistic alloy models for downstream MD and DFT"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -48,6 +48,12 @@ alloy-model-forge-web = "alloyforge_web.app:main"
 [tool.hatch.build.targets.wheel]
 packages = ["src/alloyforge", "src/alloymodelforge", "src/alloyforge_web"]
 artifacts = ["src/alloyforge_web/static/*"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"examples" = "alloyforge_web/presets"
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/docs/literature-figures"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
